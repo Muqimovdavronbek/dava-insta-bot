@@ -1,9 +1,13 @@
 """Fast, bounded dual-engine downloader (gallery-dl + yt-dlp fallback); no shell."""
 import asyncio
+import http.client
 import os
 import shutil
 import sys
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+
+from core import ALLOWED_HOSTS, normalize_post_url
 
 MEDIA = {'.mp4', '.mov', '.webm', '.mkv', '.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif'}
 MAX_UPLOAD = 49_000_000
@@ -109,10 +113,50 @@ def _yt_dlp_args(url, directory, browser='', cookies_file=None):
     return args
 
 
+def _resolve_share_sync(url, max_hops=4):
+    current = url
+    headers = {
+        'User-Agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1',
+        'Accept': 'text/html,application/xhtml+xml',
+    }
+    for _ in range(max_hops):
+        parsed = urlsplit(current)
+        if parsed.hostname not in ALLOWED_HOSTS:
+            break
+        path = parsed.path + (f'?{parsed.query}' if parsed.query else '')
+        conn = http.client.HTTPSConnection(parsed.hostname, timeout=12)
+        try:
+            conn.request('GET', path, headers=headers)
+            resp = conn.getresponse()
+            loc = resp.getheader('Location')
+            resp.close()
+        finally:
+            conn.close()
+        if not loc or resp.status not in (301, 302, 303, 307, 308):
+            break
+        nxt = urljoin(current, loc)
+        normalized, _ = normalize_post_url(nxt)
+        if normalized and '/share/' not in normalized:
+            return normalized
+        current = nxt
+    return url
+
+
+async def resolve_share_url(url):
+    if '/share/' not in url.lower():
+        return url
+    try:
+        return await asyncio.to_thread(_resolve_share_sync, url)
+    except Exception:
+        return url
+
+
 async def download(url, directory, cancelled, browser='', cookies_file=None):
     directory = Path(directory)
     if shutil.disk_usage(directory).free < MIN_FREE_START:
         return [], 'Diskda yetarli bo‘sh joy yo‘q.'
+
+    url = await resolve_share_url(url)
 
     # Reels are single videos: try yt-dlp first (faster & merges audio cleanly),
     # then fallback to gallery-dl. Regular /p/ posts (carousels/photos) use gallery-dl first,

@@ -228,7 +228,7 @@ class InstaBot:
             await self.message(
                 context.application,
                 update.effective_chat.id,
-                'Post/Reels linki topilmadi. /p/… yoki /reel/… linklarini yuboring; profil linklari ishlanmaydi.',
+                'Post/Reels linki topilmadi. /p/…, /reel/… yoki /share/… linklarini yuboring; profil linklari ishlanmaydi.',
             )
             return
         batch, count = self.store.enqueue(update.update_id, update.effective_chat.id, links)

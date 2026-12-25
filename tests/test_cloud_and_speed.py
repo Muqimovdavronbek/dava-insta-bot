@@ -9,7 +9,34 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
 from bot import InstaBot, load_runtime_config, start_health_server, sync_env_cookies
+from core import parse_links
+from downloader import resolve_share_url
 from store import Store
+
+
+class ShareLinkTests(unittest.IsolatedAsyncioTestCase):
+    def test_parse_share_and_username_prefixed_links(self):
+        text = (
+            'https://www.instagram.com/share/G9KLkF-v3\n'
+            'https://www.instagram.com/share/reel/XYZ_123/?igsh=abc\n'
+            'https://www.instagram.com/davadev/reel/DhQMPAyo3aJ/?utm_source=ig\n'
+            'https://www.instagram.com/onlyprofile/'
+        )
+        links, ignored = parse_links(text)
+        self.assertEqual(
+            links,
+            [
+                'https://www.instagram.com/share/G9KLkF-v3',
+                'https://www.instagram.com/share/reel/XYZ_123',
+                'https://www.instagram.com/reel/DhQMPAyo3aJ/',
+            ],
+        )
+        self.assertEqual(ignored, 1)
+
+    async def test_resolve_share_url_follows_redirect(self):
+        with patch('downloader._resolve_share_sync', return_value='https://www.instagram.com/reel/DhQMPAyo3aJ/'):
+            resolved = await resolve_share_url('https://www.instagram.com/share/G9KLkF-v3')
+        self.assertEqual(resolved, 'https://www.instagram.com/reel/DhQMPAyo3aJ/')
 
 
 class CloudConfigTests(unittest.TestCase):
