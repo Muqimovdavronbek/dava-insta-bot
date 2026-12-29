@@ -16,7 +16,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY bot.py core.py downloader.py store.py setup_bot.py export_history.py ./
+COPY bot.py core.py downloader.py music.py youtube.py store.py setup_bot.py export_history.py ./
 
 RUN mkdir -p /app/data /tmp/dava-insta-work
 

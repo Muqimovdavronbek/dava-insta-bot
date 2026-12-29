@@ -6,8 +6,10 @@
 
 ## Features
 
-- A single post URL or a TXT batch of up to 1,000 posts.
-- Carousel images and videos, delivered in order.
+- A single Instagram post URL or a TXT batch of up to 1,000 posts.
+- YouTube video/Shorts downloader showing all available HD/SD qualities (144p–4K + MP3) with file sizes and live progress.
+- Music finder & variants: search by plain song name, recognize sent audio/voice/video via Shazam, and auto-detect Instagram post/Reel music.
+- Full download history & active downloads view (`/downloads`).
 - Persistent SQLite queue with restart recovery.
 - Per-file numbering, including individual carousel items.
 - Owner pairing code and optional Firefox session reuse.
@@ -39,6 +41,8 @@ Send a post link, or a UTF-8 TXT file with one link per line. Each media file ge
 | --- | --- |
 | `/start CODE` | Pair the owner account |
 | `/help` | Show help |
+| `/downloads` | Browse all downloads (Instagram, YouTube HD quality, Music) and active tasks |
+| `/music` | Set music mode (`auto`, `all`, `button`, `off`) or search song variants |
 | `/status` | View history and queue status |
 | `/cancel` | Cancel current and pending work |
 | `/retry` | Retry the latest failed or partial posts |

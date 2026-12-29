@@ -58,9 +58,22 @@ Bu paket botning dasturidir. BotFather’da ro‘yxatdan o‘tkazish va token ki
 
 - `/start KOD` — birinchi marta o‘z hisobingizga ulash.
 - `/help` — foydalanish tartibi.
-- `/status` — kutayotgan, ishlanayotgan, tayyor, qisman, xato va to‘xtatilgan postlar soni; sonlar umumiy tarixni ko‘rsatadi.
+- `/downloads` — barcha yuklanmalar tarixi (Instagram, YouTube HD darajasi va Musiqa) hamda hozir yuklanayotgan fayllar.
+- `/music` — musiqa topish rejimini ko‘rish yoki o‘zgartirish (`auto`, `all`, `button`, `off`), shuningdek `/music Artist - Nomi` orqali qo‘shiq variantlarini qidirish.
+- `/status` — kutayotgan, ishlanayotgan, tayyor, qisman, xato va to‘xtatilgan postlar hamda yuklanmalar holati.
 - `/cancel` — joriy yuklash va barcha kutilayotgan postlarni to‘xtatish. Telegramga boshlangan fayl yuborishi tugashi mumkin.
 - `/retry` — har bir URL’ning eng so‘nggi urinishi xato yoki qisman bo‘lsa, yangi navbat yaratish. Qisman yuborilgan postning ba’zi fayllari yangi urinishda qayta yuborilishi mumkin. To‘xtatilgan postlar uchun TXT faylni qayta yuboring.
+
+### YouTube videolarini yuklash (HD tanlash bilan)
+
+- Istalgan YouTube video yoki Shorts linkini (`youtube.com`, `youtu.be`, `m.youtube.com`, `music.youtube.com`) yuborsangiz, bot mavjud barcha sifat darajalarini (`4K`, `2K`, `1080p Full HD`, `720p HD`, `480p`, `360p`, `240p`, `144p` va `MP3 Audio`) taxminiy hajmi bilan ko‘rsatadi.
+- Kerakli HD sifatni tugma orqali tanlang — yuklash jarayoni foizda ko‘rinib boradi va Telegramga yuboriladi. Barcha yuklanmalar `/downloads` ro‘yxatida ko‘rinadi.
+
+### Musiqa topish va variantlar (Instagram + Shazam + Qidiruv)
+
+- **Nomini yozish**: shunchaki qo‘shiq nomini yozing (masalan `Miyagi Minor`) — bot 8 tagacha mos variantni davomiyligi bilan chiqaradi, raqamli tugmani bosib kerakli variantni MP3 qilib yuklab olasiz.
+- **Audio / ovozli xabar / video yuborish**: botga istalgan audio, ovozli xabar, video yoki dumaloq video (20 MB gacha) yuborsangiz, Shazam orqali musiqasini aniqlab MP3 hamda boshqa variantlarini chiqaradi.
+- **Instagram Reels va postlar**: har bir post/Reels musiqasi avtomatik aniqlanadi (Instagram rasmiy metadata va Shazam orqali), izohda `🎵 Ijrochi — Nomi` ko‘rinadi, `🎶 Variantlar` tugmasi orqali boshqa variantlarini ham tanlash mumkin.
 
 Yakunida postlar soni va xatolar hisoboti keladi. Xato bo‘lsa keyingi postga o‘tadi.
 
